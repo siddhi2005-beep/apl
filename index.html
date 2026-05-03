@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IPL Mind Reader</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="IPL Akinator game">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">AI Akinator for IPL Players</p>
+            <h1>IPL Mind Reader</h1>
+          </div>
+          <label class="rare-toggle" title="Changes question strategy toward less obvious players">
+            <input id="rareMode" type="checkbox" />
+            <span>Rare player mode</span>
+          </label>
+        </div>
+
+        <div class="game-grid">
+          <section class="oracle-panel" aria-label="Magician character">
+            <div class="spotlight"></div>
+            <button id="magicianBtn" class="magician magician-idle" type="button" aria-label="Ask the magician for a reaction">
+              <div class="hat">
+                <div class="hat-top"></div>
+                <div class="hat-band"></div>
+                <div class="hat-brim"></div>
+              </div>
+              <div class="face">
+                <span class="brow left"></span>
+                <span class="brow right"></span>
+                <span class="eye left"></span>
+                <span class="eye right"></span>
+                <span class="smile"></span>
+              </div>
+              <div class="hand left"></div>
+              <div class="hand right"></div>
+              <div class="cape"></div>
+              <div class="wand"></div>
+              <div class="crystal">
+                <span id="crystalText">?</span>
+              </div>
+              <div class="spark s1"></div>
+              <div class="spark s2"></div>
+              <div class="spark s3"></div>
+              <span id="moodBadge" class="mood-badge">Ready</span>
+            </button>
+            <div class="speech-card">
+              <p id="moodLine">Think of any IPL player. I will read the clues.</p>
+            </div>
+          </section>
+
+          <section class="question-panel" aria-live="polite">
+            <div class="question-meta">
+              <span id="roundLabel">Question 1</span>
+              <span id="confidenceLabel">Confidence warming up</span>
+            </div>
+            <h2 id="questionText">Ready?</h2>
+            <p id="whyText" class="why-line">I use each answer to remove unlikely players and raise the right profile.</p>
+
+            <div id="answerGrid" class="answer-grid" aria-label="Answer choices"></div>
+
+            <div id="mindRead" class="mind-read hidden">
+              <p id="mindReadText"></p>
+              <div class="mini-actions">
+                <button id="hintRight" type="button">Feels right</button>
+                <button id="hintUnsure" type="button">Not sure</button>
+              </div>
+            </div>
+
+            <div class="controls">
+              <button id="startBtn" type="button" class="primary">Start reading</button>
+              <button id="skipBtn" type="button" class="secondary">Skip</button>
+              <button id="resetBtn" type="button" class="ghost">Reset</button>
+            </div>
+          </section>
+
+          <aside class="intelligence-panel" aria-label="Live elimination intelligence">
+            <div class="metric-row">
+              <span>Total players</span>
+              <strong id="totalPlayers">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>Remaining possibilities</span>
+              <strong id="remainingPlayers">0</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="eliminationText" class="elimination-text">Narrowing possibilities will appear here.</p>
+
+            <div class="history-card">
+              <h3>Elimination trail</h3>
+              <ol id="trailList"></ol>
+            </div>
+
+            <div class="candidate-card">
+              <h3>Top suspects</h3>
+              <div id="candidateList" class="candidate-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <dialog id="guessDialog" class="guess-dialog">
+        <div class="guess-content">
+          <p class="eyebrow">Final prediction</p>
+          <h2 id="guessName">Player name</h2>
+          <p id="guessReason">Reasoning appears here.</p>
+          <div id="guessTags" class="guess-tags"></div>
+          <div class="dialog-actions">
+            <button id="correctBtn" class="primary" type="button">Correct</button>
+            <button id="wrongBtn" class="secondary" type="button">Wrong guess</button>
+          </div>
+          <div id="wrongPanel" class="wrong-panel hidden">
+            <label for="actualPlayer">Who were you thinking of?</label>
+            <select id="actualPlayer"></select>
+            <p id="similarityText"></p>
+          </div>
+          <button id="closeDialog" class="ghost close" type="button">Play again</button>
+        </div>
+      </dialog>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
